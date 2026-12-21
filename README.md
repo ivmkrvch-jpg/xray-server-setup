@@ -17,7 +17,25 @@
 
 ## Как поставить
 
-Скопируйте каталог `server-setup` на сервер (`scp -r server-setup root@IP:`) и:
+SSH на чистый VPS (Debian 12/13 или Ubuntu 22.04/24.04) под root. Подставьте свою почту и домен (A-запись уже должна смотреть на IP сервера):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ivmkrvch-jpg/xray-server-setup/main/bootstrap.sh \
+  -o /tmp/xray-bootstrap.sh
+sudo EMAIL=you@example.com DOMAIN=vpn.example.com bash /tmp/xray-bootstrap.sh
+```
+
+Без домена:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ivmkrvch-jpg/xray-server-setup/main/bootstrap.sh \
+  -o /tmp/xray-bootstrap.sh
+sudo EMAIL=you@example.com bash /tmp/xray-bootstrap.sh
+```
+
+Скрипт клонирует этот репозиторий в `/opt/xray-server-setup` и запускает `install-server.sh`.
+
+Если репозиторий уже лежит на диске:
 
 ```bash
 sudo EMAIL=you@example.com DOMAIN=vpn.example.com bash ./install-server.sh
