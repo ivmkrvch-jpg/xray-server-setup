@@ -1,0 +1,7 @@
+*.env
+panel.env
+*.pem
+*.key
+xray-setup-info.txt
+.DS_Store
+Thumbs.db
